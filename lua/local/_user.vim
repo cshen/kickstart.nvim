@@ -51,6 +51,7 @@ function SmartInsert()
 endfunction
 au BufEnter * call SmartInsert()
 
+
 "-----------------------------------------------------------------------
 " Switch on search pattern highlighting.
 set         hlsearch
