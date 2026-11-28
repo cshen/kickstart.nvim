@@ -26,6 +26,7 @@ set timeoutlen=1000 ttimeoutlen=0
 command! Wq wq
 command! W  w
 command! Q  q
+
 command! FF Neotree float
 " Open a terminal by splitting the windows.
 command! Term :bot sp | term
@@ -127,5 +128,28 @@ autocmd BufWritePost,FileWritePost  *.age silent u
 autocmd BufWritePost,FileWritePost  *.age set nobin
 augroup END
 
+
+augroup my_python
+
+autocmd!
+autocmd BufWritePre *.py :%s/\s\+$//e
+
+au BufNewFile,BufRead *.py set colorcolumn=80
+au BufNewFile,BufRead *.py set expandtab
+au BufNewFile,BufRead *.py set shiftwidth=4
+au BufNewFile,BufRead *.py set softtabstop=4
+au BufNewFile,BufRead *.py set tabstop=4
+au BufNewFile,BufRead *.py setlocal foldmethod=indent
+
+augroup END
+
+" Trim tailing space for shell script files
+augroup my_shell
+  autocmd! 
+  au BufWritePre *.sh   :%s/\s\+$//e
+  au BufWritePre *.bash :%s/\s\+$//e
+  au BufWritePre *.fish :%s/\s\+$//e
+  au BufWritePre *.zsh  :%s/\s\+$//e
+augroup END
 
 
