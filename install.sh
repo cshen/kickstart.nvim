@@ -119,7 +119,7 @@ run brew install neovim git ripgrep fd   tree-sitter-cli
 if [ "$WITH_EXTRAS" -eq 1 ]; then
   step 'Installing optional extras'
   run brew install --cask font-jetbrains-mono-nerd-font
-  run brew install node age
+  run brew install node age shellcheck
 fi
 
 # --- 3. Clone the configuration and link it into place ----------------------
