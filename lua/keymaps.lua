@@ -88,7 +88,6 @@ vim.keymap.set('n', '<Leader>t', toggle_terminal) -- ", + t" --> get into the Te
 vim.keymap.set('t', '<C-o>', '<C-\\><C-n><C-o>')
 
 vim.api.nvim_create_autocmd('TermOpen', {
-  pattern = '',
   command = 'startinsert',
 })
 
